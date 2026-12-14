@@ -86,7 +86,7 @@ with tab_air:
         else:
             st.success("✅ Penggunaan air sangat hemat dan ramah lingkungan.")
 
-
+st.divider()
 
 # --- PREVENTIVE MAINTENANCE MONITOR ---
 with tab_Maintaiance:
