@@ -116,7 +116,7 @@ with tab_enviromental:
             "Kadar Karbon Dioksida (ppm)", 
             min_value=0.0, 
             max_value=5000.0,
-            value=110.7
+            value=110.7,
             step=10.0
         )
         odor = st.selectbox("Indikator Bau", ["Normal", "Kurang Enak", "Menyengat"])
