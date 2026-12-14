@@ -89,10 +89,10 @@ with tab_air:
 st.divider()
 
 # --- PREVENTIVE MAINTENANCE MONITOR ---
-st.subheader("Preventive Maintenance Monitor")
+with tab_FacilityManagement:
+    st.subheader("Preventive Maintenance Monitor")
 
 col_AC1, col_Lampu2, col_PamAir3, col_WaterPurify4, col_Filter5 = st.columns(5)
-
 with col_AC1:
     st.caption("HVAC Performance 🌬❄")
     # PERBAIKAN: Semua angka disamakan menjadi float (.0)
