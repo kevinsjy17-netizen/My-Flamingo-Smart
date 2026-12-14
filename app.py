@@ -6,7 +6,7 @@ st.set_page_config(page_title="Summarecon Dahlia Smart Home", page_icon="🏡", 
 st.title("🏡 Summarecon The Flamingo Springs Smart Home")
 st.subheader("Home Energy & Water Usage Dashboard")
 
-tab_listrik, tab_air, tab_maintain = st.tabs([
+tab_listrik, tab_air, tab_enviromental, tab_maintain = st.tabs([
     "⚡ Energi Listrik", 
     "💧 Konsumsi Air", 
     "🍀♻ Enviromental",
