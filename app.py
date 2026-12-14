@@ -96,8 +96,41 @@ import streamlit as st
 st.divider()
 # --- Enviroment Monitor ---
 with tab_enviromental:
-    st.subheader("Waste Management")
-    
+    st.subheader("Enviroment Monitor")
+
+    colWasteManagement_1, colCleaning_2, colCare_3 = st.columns(3)
+    with colWasteManagement_1:
+        st.caption("Waste Management"):
+        jenis_sampah = st.selectbox(
+            "Jenis Sampah",
+            ["organik", "anorganik", "b3"]
+        )
+        kapasitas_sampah = st.slider(
+            "Kapasitas Volume Sampah", 
+            min_value=0.0, 
+            max_value=115.0, 
+            value=15.0
+            step=1.0
+        )
+        kadar_co2 = st.number_input(
+            "Kadar Karbon Dioksida (ppm)", 
+            min_value=0.0, 
+            max_value=5000.0
+            value=110.7
+            step=10.0
+        )
+        odor = st.selectbox("Indikator Bau", ["Normal", "Kurang Enak", "Menyengat"])
+        jam_angkut = st.slider("Jadwal Angkut", min_value=0.0, max_value=11, value=0)
+
+        st.metric("Volume Sampah", f"{kapasitas_sampah:.0f}%")
+        st.metric("Kadar CO2", f"{kadar_co2:.0f} ppm")
+        st.metric("Status Bau", odor)
+
+        if kapasitas_sampah >= 80 or odor == "Menyengat" or kadar_co2 > 1200:
+            st.warning("Tempat Sampah Anda Sudah Penuh & Berbahaya Segera Jadwalkan Penjemputan Sampah Sebelum H-3.")
+        else:
+            st.success("Kondisi Lingkungan Aman.")
+            
 # --- PREVENTIVE MAINTENANCE MONITOR ---
 with tab_maintain:
     st.subheader("Preventive Maintenance Monitor")
