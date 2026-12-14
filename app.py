@@ -130,7 +130,57 @@ with tab_enviromental:
             st.warning("Tempat Sampah Anda Sudah Penuh & Berbahaya Segera Jadwalkan Penjemputan Sampah Sebelum H-3.")
         else:
             st.success("Kondisi Lingkungan Aman.")
-            
+
+    with colCleaning_2:
+        st.caption("Cleaning")
+        aktivitas_perawatan = st.selectbox("Moda Pembersih", ["Nyapu & pel harian", "Cleaning Total", "Perawatan Khusus", "Reboisasi"])
+        riwayat_bersih = st.slider("Riwayat Kebersihan", min_value=0, max_value=30, value=4)
+        jumlah_orang_env = st.slider("Jumlah Orang", min_value=0, max_value=40, value=2)
+
+        skor_bersih = min(100, riwayat_bersih * 6 + jumlah_orang_env * 4)
+        st.metric("Tingkat Kenyamanan Huni", f"{skor_bersih}%")
+
+        if riwayat_bersih >= 7 or skor_bersih > 75:
+            st.warning(f"Waktunya Lakukan: {aktivitas_perawatan} Lingkungan & Taman Anda untuk dihuni!")
+        else:
+            st.success("Kondisi Lingkungan Anda Sangat Nyaman.")
+
+    with colCare_3:
+        st.caption("Interior Care")
+        musim_hujan = st.selectbox("Musim Hujan", value=True)
+        kondisi_tembok = st.selectbox("Kondisi Tembok", ["Bagus", "Cat Robek", "Retak", "Rembes"])
+        umur_cat = st.slider("Umur Cat", min_value=0, max_value=365, value=187)
+
+        batas_hari = 90 if musim_hujan else 180
+        st.metric("Batas Cek Interior", f"{batas_hari} hari")
+        
+        if kondisi_tembok != "Bagus" or umur_cat >= batas_hari:
+            st.warning(f"Diperlukan Segera Perawatan: {kondisi_tembok}-cek rembes/cat/perbaikan.")
+        else:
+            st.success("Kondisi Interior Rumah Anda Masih Bagus.")
+
+    st.markdown("---")
+    st.subheader("📊 Analisis Lingkungan & Perawatan")
+
+    skor_tembok = min(100, int(umur_cat / max(batas_hari, 1)) * 100
+
+    st.write("**Chart Batang: **")
+    df_env_bar = pd.DataFrame({
+        "Indikator": [
+            "Kapasitas Sampah(%)", 
+            "Riwayat Bersih(%)", 
+            "Umur Tembok(%)",
+            "Ambang"
+        ],
+        "Skor": [
+            float(kapasitas_sampah),
+            float(skor_bersih),
+            float(skor_tembok),
+            80.0
+        ]
+    }).set_index("Indikator")
+    st.bar_chart(df_env_bar, horizontal=True, height=320)
+
 # --- PREVENTIVE MAINTENANCE MONITOR ---
 with tab_maintain:
     st.subheader("Preventive Maintenance Monitor")
