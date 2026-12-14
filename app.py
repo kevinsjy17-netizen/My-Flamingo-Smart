@@ -94,7 +94,10 @@ import pandas as pd
 import streamlit as st
 
 st.divider()
-
+# --- Enviroment Monitor ---
+with tab_enviromental:
+    st.subheader("Waste Management")
+    
 # --- PREVENTIVE MAINTENANCE MONITOR ---
 with tab_maintain:
     st.subheader("Preventive Maintenance Monitor")
