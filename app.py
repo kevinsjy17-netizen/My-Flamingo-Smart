@@ -147,7 +147,7 @@ with tab_enviromental:
 
     with colCare_3:
         st.caption("Interior Care")
-        musim_hujan = st.selectbox("Musim Hujan", value=True)
+        musim_hujan = st.checkbox("Musim Hujan", value=True)
         kondisi_tembok = st.selectbox("Kondisi Tembok", ["Bagus", "Cat Robek", "Retak", "Rembes"])
         umur_cat = st.slider("Umur Cat", min_value=0, max_value=365, value=187)
 
