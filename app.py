@@ -1,6 +1,4 @@
 import streamlit as st
-import pandas as pd
-import altair as alt
 # import logic  # Aktifkan kembali jika file logic.py sudah ada di folder yang sama
 
 st.set_page_config(page_title="Summarecon Dahlia Smart Home", page_icon="🏡", layout="wide")
@@ -8,7 +6,11 @@ st.set_page_config(page_title="Summarecon Dahlia Smart Home", page_icon="🏡", 
 st.title("🏡 Summarecon The Flamingo Springs Smart Home")
 st.subheader("Home Energy & Water Usage Dashboard")
 
-tab_listrik, tab_air, tab_maintain = st.tabs(["⚡ Energi Listrik", "💧 Konsumsi Air", "⚙ Maintain"])
+tab_listrik, tab_air, tab_maintain = st.tabs([
+    "⚡ Energi Listrik", 
+    "💧 Konsumsi Air", 
+    "⚙ Maintain"
+])
 
 # --- TAB 1: ENERGI LISTRIK ---
 with tab_listrik:
@@ -86,95 +88,99 @@ with tab_air:
         else:
             st.success("✅ Penggunaan air sangat hemat dan ramah lingkungan.")
 
+import altair as alt
+import pandas as pd
+import streamlit as st
+
 st.divider()
 
 # --- PREVENTIVE MAINTENANCE MONITOR ---
 with tab_maintain:
     st.subheader("Preventive Maintenance Monitor")
 
-col_AC1, col_Lampu2, col_PamAir3, col_WaterPurify4, col_Filter5 = st.columns(5)
-with col_AC1:
-    st.caption("HVAC Performance 🌬❄")
-    # PERBAIKAN: Semua angka disamakan menjadi float (.0)
-    suhu_ruangan = st.slider("Suhu Ruangan (°C)", min_value=0.0, max_value=38.0, value=22.7)
-    tekanan_freon = st.slider("Tekanan Freon (PSI)", min_value=0.0, max_value=450.0, value=227.7)
-    perf_index = st.slider("HVAC Performance (%)", min_value=0, max_value=100, value=97)
+    col_AC1, col_Lampu2, col_PamAir3, col_WaterPurify4, col_Filter5 = st.columns(5)
+    with col_AC1:
+        st.caption("HVAC Performance 🌬❄")
+        # PERBAIKAN: Semua angka disamakan menjadi float (.0)
+        suhu_ruangan = st.slider("Suhu Ruangan (°C)", min_value=0.0, max_value=38.0, value=22.7)
+        tekanan_freon = st.slider("Tekanan Freon (PSI)", min_value=0.0, max_value=450.0, value=227.7)
+        perf_index = st.slider("HVAC Performance (%)", min_value=0, max_value=100, value=97)
 
-    st.metric("HVAC Performance", value=f"{perf_index}%", delta="+1.5%")
-    st.metric("Suhu Ruangan", value=f"{suhu_ruangan} °C", delta="+2.0 °C (Normal)")
-    st.metric("Tekanan Freon", value=f"{tekanan_freon} PSI", delta="-120 PSI")
+        st.metric("HVAC Performance", value=f"{perf_index}%", delta="+1.5%")
+        st.metric("Suhu Ruangan", value=f"{suhu_ruangan} °C", delta="+2.0 °C (Normal)")
+        st.metric("Tekanan Freon", value=f"{tekanan_freon} PSI", delta="-120 PSI")
 
-    if suhu_ruangan >= 28 or tekanan_freon < 120 or perf_index <= 50:
-        st.warning("Status: HVAC perlu pemeriksaan preventif sebelum H-5.")
-    else:
-        st.success("Status: HVAC sangat baik.")
-
-with col_Lampu2:
-    st.caption("Lighting Status 💡")
-    kesehatan_lampu = st.slider("Kesehatan Lampu (%)", min_value=0, max_value=100, value=88)
-    status = 1
-
-    if status == 0:
-        st.success("Lampu Padam")
-    else:
-        st.metric("Kesehatan Lampu", value=f"{kesehatan_lampu}%", delta="-15% (Degradasi)")
-        if kesehatan_lampu <= 50:
-            st.warning("Lampu mengalami degradasi, segera ganti.")
+        if suhu_ruangan >= 28 or tekanan_freon < 120 or perf_index <= 50:
+            st.warning("Status: HVAC perlu pemeriksaan preventif sebelum H-5.")
         else:
-            st.success("Lampu menyala optimal.")
+            st.success("Status: HVAC sangat baik.")
 
-with col_PamAir3:
-    st.caption("Water Irrigation 🌊")
-    performa_mesin = st.slider("Putaran PAM (RPM %)", min_value=0, max_value=100, value=90)
-    waterflow = st.slider("Laju Aliran Air (LPM)", min_value=0, max_value=100, value=78)
+    with col_Lampu2:
+        st.caption("Lighting Status 💡")
+        kesehatan_lampu = st.slider("Kesehatan Lampu (%)", min_value=0, max_value=100, value=88)
+        status = 1
 
-    st.metric("Performa PAM", value=f"{performa_mesin}%")
-    st.metric("Aliran Air", value=f"{waterflow} L/min")
+        if status == 0:
+            st.success("Lampu Padam")
+        else:
+            st.metric("Kesehatan Lampu", value=f"{kesehatan_lampu}%", delta="-15% (Degradasi)")
+            if kesehatan_lampu <= 50:
+                st.warning("Lampu mengalami degradasi, segera ganti.")
+            else:
+                st.success("Lampu menyala optimal.")
 
-    if performa_mesin <= 50 or waterflow <= 40:
-        st.warning("Sistem irigasi terganggu, jadwalkan teknisi!")
-    else:
-        st.success("Irigasi berjalan normal.")
+    with col_PamAir3:
+        st.caption("Water Irrigation 🌊")
+        performa_mesin = st.slider("Putaran PAM (RPM %)", min_value=0, max_value=100, value=90)
+        waterflow = st.slider("Laju Aliran Air (LPM)", min_value=0, max_value=100, value=78)
 
-with col_WaterPurify4:
-    st.caption("Water Quality 💧")
-    odor = "Normal"
-    taste = "Fresh"
-    indikator_organisme = "Negatif"
-    kekeruhan = st.slider("Simulasi Kekeruhan (NTU)", min_value=0, max_value=45, value=4)
-    kadar_o2 = st.slider("Tes O2 (%)", min_value=0, max_value=100, value=87)
-    # PERBAIKAN: value diubah jadi 7.0 (float) agar cocok dengan 0.0 dan 14.0
-    indikator_ph = st.slider("Simulasi pH Air", min_value=0.0, max_value=14.0, value=7.0)
+        st.metric("Performa PAM", value=f"{performa_mesin}%")
+        st.metric("Aliran Air", value=f"{waterflow} L/min")
 
-    st.metric("Kejernihan", value=f"{kekeruhan} NTU")
-    st.metric("Kadar O2", value=f"{kadar_o2}%")
-    st.metric("Sanitasi", value=taste)
-    st.metric("pH Air", value=indikator_ph)
-    st.metric("Bio Indikator", value=indikator_organisme)
+        if performa_mesin <= 50 or waterflow <= 40:
+            st.warning("Sistem irigasi terganggu, jadwalkan teknisi!")
+        else:
+            st.success("Irigasi berjalan normal.")
 
-    if (
-        kekeruhan <= 5
-        and kadar_o2 >= 70
-        and 6.5 <= indikator_ph <= 8.5
-        and indikator_organisme == "Negatif"
-        and taste == "Fresh"
-    ):
-        st.success("Air Grade A Layak Konsumsi.")
-    else:
-        st.warning("Kualitas air menurun, alihkan filtrasi.")
+    with col_WaterPurify4:
+        st.caption("Water Quality 💧")
+        odor = "Normal"
+        taste = "Fresh"
+        indikator_organisme = "Negatif"
+        kekeruhan = st.slider("Simulasi Kekeruhan (NTU)", min_value=0, max_value=45, value=4)
+        kadar_o2 = st.slider("Tes O2 (%)", min_value=0, max_value=100, value=87)
+        # PERBAIKAN: value diubah jadi 7.0 (float) agar cocok dengan 0.0 dan 14.0
+        indikator_ph = st.slider("Simulasi pH Air", min_value=0.0, max_value=14.0, value=7.0)
 
-with col_Filter5:
-    st.caption("Membrane Health 🛠️")
-    kapasitas_filter = st.slider("Umur Filter (%)", min_value=0, max_value=100, value=97)
-    tekanan_membran = st.slider("Tekanan Membran (Bar)", min_value=0.0, max_value=5.0, value=2.4)
+        st.metric("Kejernihan", value=f"{kekeruhan} NTU")
+        st.metric("Kadar O2", value=f"{kadar_o2}%")
+        st.metric("Sanitasi", value=taste)
+        st.metric("pH Air", value=indikator_ph)
+        st.metric("Bio Indikator", value=indikator_organisme)
 
-    st.metric("Umur Filter", value=f"{kapasitas_filter}%", delta="-28% (Pemakaian)")
-    st.metric("Tekanan Membran", value=f"{tekanan_membran} Bar")
+        if (
+            kekeruhan <= 5
+            and kadar_o2 >= 70
+            and 6.5 <= indikator_ph <= 8.5
+            and indikator_organisme == "Negatif"
+            and taste == "Fresh"
+        ):
+            st.success("Air Grade A Layak Konsumsi.")
+        else:
+            st.warning("Kualitas air menurun, alihkan filtrasi.")
 
-    if kapasitas_filter <= 30 or tekanan_membran > 3.5:
-        st.warning("Peringatan: Membran RO kotor/tersumbat, jadwalkan backwash atau ganti cartridge!")
-    else:
-        st.success("Kondisi membran & filter optimal.")
+    with col_Filter5:
+        st.caption("Membrane Health 🛠️")
+        kapasitas_filter = st.slider("Umur Filter (%)", min_value=0, max_value=100, value=97)
+        tekanan_membran = st.slider("Tekanan Membran (Bar)", min_value=0.0, max_value=5.0, value=2.4)
+
+        st.metric("Umur Filter", value=f"{kapasitas_filter}%", delta="-28% (Pemakaian)")
+        st.metric("Tekanan Membran", value=f"{tekanan_membran} Bar")
+
+        if kapasitas_filter <= 30 or tekanan_membran > 3.5:
+            st.warning("Peringatan: Membran RO kotor/tersumbat, jadwalkan backwash atau ganti cartridge!")
+        else:
+            st.success("Kondisi membran & filter optimal.")
 
 # --- BAGIAN ANALISIS VISUAL ---
 st.markdown("---")
