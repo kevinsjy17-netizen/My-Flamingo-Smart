@@ -8,7 +8,7 @@ st.set_page_config(page_title="Summarecon Dahlia Smart Home", page_icon="🏡", 
 st.title("🏡 Summarecon The Flamingo Springs Smart Home")
 st.subheader("Home Energy & Water Usage Dashboard")
 
-tab_listrik, tab_air, tab_maintainance = st.tabs(["⚡ Energi Listrik", "💧 Konsumsi Air", "⚙ Maintainance"])
+tab_listrik, tab_air, tab_maintain = st.tabs(["⚡ Energi Listrik", "💧 Konsumsi Air", "⚙ Maintain"])
 
 # --- TAB 1: ENERGI LISTRIK ---
 with tab_listrik:
@@ -89,7 +89,7 @@ with tab_air:
 st.divider()
 
 # --- PREVENTIVE MAINTENANCE MONITOR ---
-with tab_maintaiance:
+with tab_maintain:
     st.subheader("Preventive Maintenance Monitor")
 
 col_AC1, col_Lampu2, col_PamAir3, col_WaterPurify4, col_Filter5 = st.columns(5)
