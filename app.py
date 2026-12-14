@@ -88,6 +88,9 @@ with tab_air:
 
 st.divider()
 
+with tab_Enviromental
+    st.subheader("Waste Management")
+
 # --- PREVENTIVE MAINTENANCE MONITOR ---
 with tab_Maintaiance:
     st.subheader("Preventive Maintenance Monitor")
