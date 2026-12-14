@@ -9,7 +9,8 @@ st.subheader("Home Energy & Water Usage Dashboard")
 tab_listrik, tab_air, tab_maintain = st.tabs([
     "⚡ Energi Listrik", 
     "💧 Konsumsi Air", 
-    "⚙ Maintain"
+    "⚙ Maintain",
+    "🍀♻ Enviromental"
 ])
 
 # --- TAB 1: ENERGI LISTRIK ---
