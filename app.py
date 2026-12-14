@@ -109,7 +109,7 @@ with tab_enviromental:
             "Kapasitas Volume Sampah", 
             min_value=0.0, 
             max_value=115.0, 
-            value=15.0
+            value=15.0,
             step=1.0
         )
         kadar_co2 = st.number_input(
