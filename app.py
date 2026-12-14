@@ -89,7 +89,7 @@ with tab_air:
 st.divider()
 
 # --- PREVENTIVE MAINTENANCE MONITOR ---
-with tab_FacilityManagement:
+with tab_Maintaiance:
     st.subheader("Preventive Maintenance Monitor")
 
 col_AC1, col_Lampu2, col_PamAir3, col_WaterPurify4, col_Filter5 = st.columns(5)
