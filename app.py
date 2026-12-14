@@ -162,7 +162,7 @@ with tab_enviromental:
     st.markdown("---")
     st.subheader("📊 Analisis Lingkungan & Perawatan")
 
-    skor_tembok = min(100, int(umur_cat / max(batas_hari, 1)) * 100))
+    skor_tembok = min(100, int(umur_cat / max(batas_hari, 1)) * 100)
 
     st.write("**Chart Batang: **")
     df_env_bar = pd.DataFrame({
