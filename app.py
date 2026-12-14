@@ -100,7 +100,7 @@ with tab_enviromental:
 
     colWasteManagement_1, colCleaning_2, colCare_3 = st.columns(3)
     with colWasteManagement_1:
-        st.caption("Waste Management"):
+        st.caption("Waste Management")
         jenis_sampah = st.selectbox(
             "Jenis Sampah",
             ["organik", "anorganik", "b3"]
