@@ -115,7 +115,7 @@ with tab_enviromental:
         kadar_co2 = st.number_input(
             "Kadar Karbon Dioksida (ppm)", 
             min_value=0.0, 
-            max_value=5000.0
+            max_value=5000.0,
             value=110.7
             step=10.0
         )
