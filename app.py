@@ -200,7 +200,7 @@ with tab_maintain:
         st.metric("HVAC Performance", value=f"{perf_index}%", delta="+1.5%")
         st.metric("Suhu Ruangan", value=f"{suhu_ruangan} °C", delta="+2.0 °C (Normal)")
         st.metric("Tekanan Freon", value=f"{tekanan_freon} PSI", delta="-120 PSI")
-        st.metric("Indikator Fisik", indikator_fisik)
+        st.metric("Indikator Fisik", status_fisik)
         
         if (
             status_fisik != "Normal"
