@@ -208,7 +208,7 @@ with tab_maintain:
             or tekanan_freon < 120 
             or perf_index <= 50 
         ):
-            st.warning:
+            st.warning
                 (f"Status: HVAC perlu pemeriksaan preventif sebelum H-5. Indikator FIsik: {status_fisik})."
             )
         else:
