@@ -192,13 +192,25 @@ with tab_maintain:
         suhu_ruangan = st.slider("Suhu Ruangan (°C)", min_value=0.0, max_value=38.0, value=22.7)
         tekanan_freon = st.slider("Tekanan Freon (PSI)", min_value=0.0, max_value=450.0, value=227.7)
         perf_index = st.slider("HVAC Performance (%)", min_value=0, max_value=100, value=97)
-
+        status_fisik = st.selectbox(
+            "Kondisi Fisik (Ada Bocor/beku)", 
+            ["Normal", "Netes Ringan", "Bocor Parah", "Beku total"]
+        )
+                                   
         st.metric("HVAC Performance", value=f"{perf_index}%", delta="+1.5%")
         st.metric("Suhu Ruangan", value=f"{suhu_ruangan} °C", delta="+2.0 °C (Normal)")
         st.metric("Tekanan Freon", value=f"{tekanan_freon} PSI", delta="-120 PSI")
-
-        if suhu_ruangan >= 28 or tekanan_freon < 120 or perf_index <= 50:
-            st.warning("Status: HVAC perlu pemeriksaan preventif sebelum H-5.")
+        st.metric("Indikator Fisik", indikator_fisik)
+        
+        if (
+            status_fisik != "Normal"
+            or suhu_ruangan >= 28 
+            or tekanan_freon < 120 
+            or perf_index <= 50 
+        ):
+            st.warning:
+                (f"Status: HVAC perlu pemeriksaan preventif sebelum H-5. Indikator FIsik: {status_fisik})."
+            )
         else:
             st.success("Status: HVAC sangat baik.")
 
