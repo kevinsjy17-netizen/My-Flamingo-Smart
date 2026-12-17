@@ -268,7 +268,7 @@ with tab_maintain:
             and kadar_o2 >= 70
             and 6.5 <= indikator_ph <= 8.5
             and indikator_organisme == "Negatif"
-            and taste == " Tidak Fresh"
+            and taste != " Tidak Fresh"
         ):
             st.success("Air Grade A Layak Konsumsi.")
         else:
