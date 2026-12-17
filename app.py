@@ -25,17 +25,17 @@ with tab_listrik:
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        kwh_ac = st.number_input("kWh AC (HVAC ❄🌫)", min_value=0.0, max_value=3000.0, value=180.0, step=10.0)
+        kwh_ac = st.number_input("Wh AC (HVAC ❄🌫)", min_value=0.0, max_value=3000.0, value=180.0, step=10.0)
         durasi_AC = st.number_input("Durasi AC (Jam/hari)", min_value=0.0, max_value=24.0, value=8.0)
         jumlah_AC = st.number_input("Jumlah AC", min_value=0, max_value=30, value=2)
 
     with col2:
-        kwh_lampu = st.number_input("kWh Lampu 💡🔋", min_value=0.0, max_value=1000.0, value=60.0, step=5.0)
+        kwh_lampu = st.number_input("Wh Lampu 💡🔋", min_value=0.0, max_value=1000.0, value=60.0, step=5.0)
         durasi_lampu = st.number_input("Durasi Lampu (Jam/hari)", min_value=0.0, max_value=24.0, value=12.0)
         jumlah_lampu = st.number_input("Jumlah Lampu", min_value=0, max_value=30, value=10)
 
     with col3:
-        kwh_lain = st.number_input("kWh Alat Lain (Others)", min_value=0.0, max_value=2000.0, value=80.0, step=10.0)
+        kwh_lain = st.number_input("Wh Alat Lain (Others)", min_value=0.0, max_value=2000.0, value=80.0, step=10.0)
         jumlah = st.number_input("Jumlah Penghuni/Ruang", min_value=1.0, max_value=50.0, value=3.0)
 
     if st.button("Hitung Estimasi Listrik", use_container_width=True):
