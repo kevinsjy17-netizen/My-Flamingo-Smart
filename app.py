@@ -245,8 +245,6 @@ with tab_maintain:
 
     with col_WaterPurify4:
         st.caption("Water Quality 💧")
-        odor = "Normal"
-        taste = "Fresh"
         indikator_organisme = "Negatif"
         kekeruhan = st.slider("Simulasi Kekeruhan (NTU)", min_value=0, max_value=45, value=4)
         kadar_o2 = st.slider("Tes O2 (%)", min_value=0, max_value=100, value=87)
@@ -254,7 +252,7 @@ with tab_maintain:
         indikator_ph = st.slider("Simulasi pH Air", min_value=0.0, max_value=14.0, value=7.0)
         taste = st.selectbox(
             "Tingkat Rasa & Sanitasi Air"
-            , ["Tidak Fresh", "Fresh"]
+            , ["Fresh", "Tidak Fresh"]
         )
         
         st.metric("Kejernihan", value=f"{kekeruhan} NTU")
@@ -268,7 +266,7 @@ with tab_maintain:
             and kadar_o2 >= 70
             and 6.5 <= indikator_ph <= 8.5
             and indikator_organisme == "Negatif"
-            and taste != " Tidak Fresh"
+            and taste == "Fresh"
         ):
             st.success("Air Grade A Layak Konsumsi.")
         else:
