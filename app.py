@@ -252,7 +252,11 @@ with tab_maintain:
         kadar_o2 = st.slider("Tes O2 (%)", min_value=0, max_value=100, value=87)
         # PERBAIKAN: value diubah jadi 7.0 (float) agar cocok dengan 0.0 dan 14.0
         indikator_ph = st.slider("Simulasi pH Air", min_value=0.0, max_value=14.0, value=7.0)
-
+        taste = st.selectbox(
+            "Tingkat Rasa & Sanitasi Air"
+            , ["Fresh", "Tidak Fresh"]
+        )
+        
         st.metric("Kejernihan", value=f"{kekeruhan} NTU")
         st.metric("Kadar O2", value=f"{kadar_o2}%")
         st.metric("Sanitasi", value=taste)
@@ -264,7 +268,7 @@ with tab_maintain:
             and kadar_o2 >= 70
             and 6.5 <= indikator_ph <= 8.5
             and indikator_organisme == "Negatif"
-            and taste == "Fresh"
+            and taste != "Fresh"
         ):
             st.success("Air Grade A Layak Konsumsi.")
         else:
