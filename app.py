@@ -1,3 +1,4 @@
+import panas as pd
 import streamlit as st
 # import logic  # Aktifkan kembali jika file logic.py sudah ada di folder yang sama
 
