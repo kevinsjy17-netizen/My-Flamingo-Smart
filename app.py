@@ -1,5 +1,6 @@
 import streamlit as st
-# import logic  # Aktifkan kembali jika file logic.py sudah ada di folder yang sama
+import logic  
+# Aktifkan kembali jika file logic.py sudah ada di folder yang sama
 
 st.set_page_config(page_title="Summarecon Dahlia Smart Home", page_icon="🏡", layout="wide")
 
