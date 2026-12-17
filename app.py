@@ -17,40 +17,40 @@ tab_listrik, tab_air, tab_enviromental, tab_maintain = st.tabs([
 # --- TAB 1: ENERGI LISTRIK ---
 with tab_listrik:
     st.subheader("Estimasi Penggunaan Listrik")
-    if "total_wh" not in st.session_state:
-        st.session_state.total_wh = 0.0
+    if "total_w" not in st.session_state:
+        st.session_state.total_w = 0.0
     if "biaya" not in st.session_state:
         st.session_state.biaya = 0.0
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        wh_ac = st.number_input("Wh AC (HVAC ❄🌫)", min_value=0, max_value=3000, value=180, step=10)
+        w_ac = st.number_input("Watt AC (HVAC ❄🌫)", min_value=0, max_value=3000, value=180, step=10)
         durasi_AC = st.number_input("Durasi AC (Jam/hari)", min_value=0.0, max_value=24.0, value=8.0)
         jumlah_AC = st.number_input("Jumlah AC", min_value=0, max_value=30, value=2)
 
     with col2:
-        wh_lampu = st.number_input("Wh Lampu 💡🔋", min_value=0, max_value=1000, value=60, step=5)
+        w_lampu = st.number_input("Watt Lampu 💡🔋", min_value=0, max_value=1000, value=60, step=5)
         durasi_lampu = st.number_input("Durasi Lampu (Jam/hari)", min_value=0.0, max_value=24.0, value=12.0)
         jumlah_lampu = st.number_input("Jumlah Lampu", min_value=0, max_value=30, value=10)
 
     with col3:
-        wh_lain = st.number_input("Wh Alat Lain (Others)", min_value=0, max_value=200, value=80, step=10)
+        w_lain = st.number_input("Watt Lain (Others)", min_value=0, max_value=200, value=80, step=10)
         jumlah = st.number_input("Jumlah Penghuni/Ruang", min_value=1.0, max_value=50.0, value=3.0)
 
     if st.button("Hitung Estimasi Listrik", use_container_width=True):
-        st.session_state.total_wh = wh_ac + wh_lampu + wh_lain
-        st.session_state.biaya = st.session_state.total_wh * 1500
+        st.session_state.total_w = w_ac + w_lampu + w_lain
+        st.session_state.biaya = st.session_state.total_w * 1500
 
-        rata_rata_wh = st.session_state.total_wh / jumlah if jumlah > 0 else 0.0
-        st.caption(f"Rata-rata pemakaian: {rata_rata_wh:.1f} Wh")
+        rata_rata_w = st.session_state.total_w / jumlah if jumlah > 0 else 0.0
+        st.caption(f"Rata-rata pemakaian: {rata_rata_w:.1f} Wh")
 
         # PERBAIKAN: Dibungkus ke DataFrame agar st.bar_chart tidak error
         import pandas as pd
         st.caption("Beban Rata-Rata ⚡📊")
         df_beban = pd.DataFrame({
             "Perangkat": ["AC (HVAC)", "Lampu", "Lainnya"],
-            "kWh": [wh_ac, wh_lampu, wh_lain]
+            "Watt": [w_ac, w_lampu, w_lain]
         }).set_index("Perangkat")
         st.bar_chart(df_beban)
 
@@ -69,7 +69,7 @@ with tab_listrik:
     st.metric(
         "Estimasi Biaya Sebulan",
         f"Rp {st.session_state.biaya:,.0f}",
-        f"{st.session_state.total_wh:.1f} Wh"
+        f"{st.session_state.total_w:.1f} Wh"
     )
 
 # --- TAB 2: KONSUMSI AIR ---
