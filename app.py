@@ -46,6 +46,7 @@ with tab_listrik:
         st.caption(f"Rata-rata pemakaian: {rata_rata_kwh:.1f} kWh")
 
         # PERBAIKAN: Dibungkus ke DataFrame agar st.bar_chart tidak error
+        import pandas as pd
         st.caption("Beban Rata-Rata ⚡📊")
         df_beban = pd.DataFrame({
             "Perangkat": ["AC (HVAC)", "Lampu", "Lainnya"],
