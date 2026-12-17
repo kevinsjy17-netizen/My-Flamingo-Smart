@@ -25,12 +25,12 @@ with tab_listrik:
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        wh_ac = st.number_input("Wh AC (HVAC ❄🌫)", min_value=00, max_value=3000, value=180, step=10)
+        wh_ac = st.number_input("Wh AC (HVAC ❄🌫)", min_value=0, max_value=3000, value=180, step=10)
         durasi_AC = st.number_input("Durasi AC (Jam/hari)", min_value=0.0, max_value=24.0, value=8.0)
         jumlah_AC = st.number_input("Jumlah AC", min_value=0, max_value=30, value=2)
 
     with col2:
-        wh_lampu = st.number_input("Wh Lampu 💡🔋", min_value=0.0, max_value=1000, value=60, step=5)
+        wh_lampu = st.number_input("Wh Lampu 💡🔋", min_value=0, max_value=1000, value=60, step=5)
         durasi_lampu = st.number_input("Durasi Lampu (Jam/hari)", min_value=0.0, max_value=24.0, value=12.0)
         jumlah_lampu = st.number_input("Jumlah Lampu", min_value=0, max_value=30, value=10)
 
