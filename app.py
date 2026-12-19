@@ -244,7 +244,7 @@ with tab_maintain:
         st.metric("Kondisi Tandon", status_fisik)
         
         if (
-            status_fisik != "Normal":
+            status_fisik != "Normal"
             or performa_mesin <= 50 
             or waterflow <= 40 
         ):
