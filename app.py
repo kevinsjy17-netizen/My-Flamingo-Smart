@@ -235,7 +235,7 @@ with tab_maintain:
         performa_mesin = st.slider("Putaran PAM (RPM %)", min_value=0, max_value=100, value=90)
         waterflow = st.slider("Laju Aliran Air (LPM)", min_value=0, max_value=100, value=78)
         status_fisik = st.selectbox(
-            "Kondisi Fisik Tandon (Normal, Kotor, Bocor)", 
+            "Kondisi Fisik Tandon", 
             ["Normal", "Kotor", "Bocor Parah"]
         )
         
