@@ -234,12 +234,23 @@ with tab_maintain:
         st.caption("Water Irrigation 🌊")
         performa_mesin = st.slider("Putaran PAM (RPM %)", min_value=0, max_value=100, value=90)
         waterflow = st.slider("Laju Aliran Air (LPM)", min_value=0, max_value=100, value=78)
-
+        status_fisik = st.selectbox(
+            "Kondisi Fisik Tandon (Normal, Kotor, Bocor)", 
+            ["Normal", "Kotor", "Bocor Parah"]
+        )
+        
         st.metric("Performa PAM", value=f"{performa_mesin}%")
         st.metric("Aliran Air", value=f"{waterflow} L/min")
-
-        if performa_mesin <= 50 or waterflow <= 40:
-            st.warning("Sistem irigasi terganggu, jadwalkan teknisi!")
+        st.metric("Kondisi Tandon", status_fisik)
+        
+        if (
+            status_fisik != "Normal":
+            or performa_mesin <= 50 
+            or waterflow <= 40 
+        ):
+            st.warning(
+                f"Status: Sistem irigasi terganggu, jadwalkan teknisi! Indikaor Tandon{status_fisik}.)"
+            )
         else:
             st.success("Irigasi berjalan normal.")
 
